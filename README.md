@@ -1,22 +1,29 @@
 # Tripleten web_project_around_es
 
-# Diseño de Páginas Web responsivas e interactuables
+# Descripción de la funcionalidad de la página:
 
-# Selección de elementos y nodos con query.Selector()
+# Esta página WEB nos permite visualizar 6 tarjetas iniciales con una imagen de un lugar de EEUU, # nos permite agregar unas propias, además de interactuar con las mismas pudiendo eliminarlas, 
+# darles "Me gusta", y visualizarlas en grande al darle clic a la imagen de la tarjeta deseada.
+# No permite modificar el nombre y la descripción del perfil.
 
-# Acceso y manipulación de los atributos
+# Tecnologías destacadas:
 
-# Uso de eventos con .addEventListener()
+# Diseño de Páginas Web responsivas e interactuables (Al realizar las tareas previamente mencionadas)
 
-# Uso de funciones handler
+# Selección de elementos y nodos con query.Selector() para el correcto manejo del árbol DOM
 
-# Uso de elementos <template>
+# Acceso y manipulación de los atributos, leyendo datos ingresados por el usuario
 
-# Manejo de Arrays y sus métodos como .forEach()
+# Uso de eventos con .addEventListener() para permitir interactuar con el usuario
+
+# Uso de funciones handler que indican cómo reaccionar de acuerdo a las acciones del usuario
+
+# Uso de elementos <template> para crear varias instancias en HTML del mismo tipo sin cargarlas
+# previamente en la página, funcionando de molde similar a las clases en POO
+
+# Manejo de Arrays y sus métodos como .forEach() para manipular los datos de un arreglo
 
 # Funciones callback y arrow
-
-# Árbol DOM
 
 # Eliminación, adición e iteración de clases CSS
 
