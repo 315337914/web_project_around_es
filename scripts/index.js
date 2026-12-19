@@ -6,7 +6,7 @@ const editProfilePopup = document.querySelector('#edit-popup');
 const closeWindowEmergenceProfile = editProfilePopup.querySelector('.popup__close');
 
 // Variable para el formulario de edición de perfil
-let formElement = document.querySelector('#edit-profile-form');
+const formElement = document.querySelector('#edit-profile-form');
 
 //######################################### Variables globales de tarjetas ################################################
 
@@ -28,7 +28,7 @@ const addCardPopup = document.querySelector('#new-card-popup');
 const closeWindowEmergenceAddCard = addCardPopup.querySelector('.popup__close');
 
 // Variable para el formulario de agregar tarjeta
-let formCardElement = document.querySelector('#new-card-form');
+const formCardElement = document.querySelector('#new-card-form');
 
 // Variables para la ventana emergente de imagen
 const closeWindowEmergenceImage = document.querySelector('#image-popup').querySelector('.popup__close');
@@ -81,12 +81,12 @@ function renderCard(name, link, containerSelector) {
 // Función para manejar el envío del formulario de edición de perfil
 function handleProfileFormSubmit(evt) {
   evt.preventDefault();
-  let nameInput = document.querySelector('.popup__input_type_name');
-  let jobInput = document.querySelector('.popup__input_type_description');
-  let nameValue = nameInput.value;
-  let jobValue = jobInput.value;
-  let profileNameElement = document.querySelector('.profile__title');
-  let profileJobElement = document.querySelector('.profile__description');
+  const nameInput = document.querySelector('.popup__input_type_name');
+  const jobInput = document.querySelector('.popup__input_type_description');
+  const nameValue = nameInput.value;
+  const jobValue = jobInput.value;
+  const profileNameElement = document.querySelector('.profile__title');
+  const profileJobElement = document.querySelector('.profile__description');
   profileNameElement.textContent = nameValue;
   profileJobElement.textContent = jobValue;
   closeModal(editProfilePopup);
@@ -101,10 +101,10 @@ function handleOpenEditModal(modal) {
 // Función para manejar el envío del formulario de agregar tarjeta
 function handleCardFormSubmit(evt) {
     evt.preventDefault();
-    let cardNameInput = document.querySelector('.popup__input_type_card-name');
-    let cardLinkInput = document.querySelector('.popup__input_type_url');
-    let cardNameValue = cardNameInput.value;
-    let cardLinkValue = cardLinkInput.value;
+    const cardNameInput = document.querySelector('.popup__input_type_card-name');
+    const cardLinkInput = document.querySelector('.popup__input_type_url');
+    const cardNameValue = cardNameInput.value;
+    const cardLinkValue = cardLinkInput.value;
     renderCard(cardNameValue, cardLinkValue, '.cards__list');
     closeModal(addCardPopup);
 }
@@ -124,8 +124,10 @@ function handleCardDelete(deleteButton) {
 function handleCardImageClick(cardImage) {
     const imageModal = document.querySelector('#image-popup');
     const imagePopupImage = imageModal.querySelector('.popup__image');
+    const imagePopupCaption = imageModal.querySelector('.popup__caption');
     imagePopupImage.src = cardImage.src;
     imagePopupImage.alt = cardImage.alt;
+    imagePopupCaption.textContent = imagePopupImage.alt;
     openModal(imageModal);
 }
 
