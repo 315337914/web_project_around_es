@@ -7,6 +7,10 @@ const closeWindowEmergenceProfile = editProfilePopup.querySelector('.popup__clos
 
 // Variable para el formulario de edición de perfil
 const formElement = document.querySelector('#edit-profile-form');
+const nameInput = document.querySelector('.popup__input_type_name');
+const jobInput = document.querySelector('.popup__input_type_description');
+  const profileNameElement = document.querySelector('.profile__title');
+  const profileJobElement = document.querySelector('.profile__description');
 
 //######################################### Variables globales de tarjetas ################################################
 
@@ -31,7 +35,8 @@ const closeWindowEmergenceAddCard = addCardPopup.querySelector('.popup__close');
 const formCardElement = document.querySelector('#new-card-form');
 
 // Variables para la ventana emergente de imagen
-const closeWindowEmergenceImage = document.querySelector('#image-popup').querySelector('.popup__close');
+const imagePopup = document.querySelector('#image-popup');
+const closeWindowEmergenceImage = imagePopup.querySelector('.popup__close');
 
 //######################################## Funciones generales ################################################
 
@@ -47,8 +52,8 @@ function closeModal(modal) {
 
 // Función para rellenar el formulario con los datos actuales del perfil
 function fillProfileForm() {
-    document.querySelector('.popup__input_type_name').value = document.querySelector('.profile__title').textContent;
-    document.querySelector('.popup__input_type_description').value = document.querySelector('.profile__description').textContent;
+    nameInput.value = profileNameElement.textContent;
+    jobInput.value = profileJobElement.textContent;
 }
 
 //######################################## Funciones de tarjetas ################################################
@@ -81,12 +86,8 @@ function renderCard(name, link, containerSelector) {
 // Función para manejar el envío del formulario de edición de perfil
 function handleProfileFormSubmit(evt) {
   evt.preventDefault();
-  const nameInput = document.querySelector('.popup__input_type_name');
-  const jobInput = document.querySelector('.popup__input_type_description');
   const nameValue = nameInput.value;
   const jobValue = jobInput.value;
-  const profileNameElement = document.querySelector('.profile__title');
-  const profileJobElement = document.querySelector('.profile__description');
   profileNameElement.textContent = nameValue;
   profileJobElement.textContent = jobValue;
   closeModal(editProfilePopup);
@@ -122,13 +123,12 @@ function handleCardDelete(deleteButton) {
 
 // Función para manejar el clic en la imagen de una tarjeta y abrir la ventana emergente de imagen
 function handleCardImageClick(cardImage) {
-    const imageModal = document.querySelector('#image-popup');
-    const imagePopupImage = imageModal.querySelector('.popup__image');
-    const imagePopupCaption = imageModal.querySelector('.popup__caption');
+    const imagePopupImage = imagePopup.querySelector('.popup__image');
+    const imagePopupCaption = imagePopup.querySelector('.popup__caption');
     imagePopupImage.src = cardImage.src;
     imagePopupImage.alt = cardImage.alt;
     imagePopupCaption.textContent = imagePopupImage.alt;
-    openModal(imageModal);
+    openModal(imagePopup);
 }
 
 //######################################## Eventos perfil de usuario ############################################################
@@ -159,8 +159,7 @@ formCardElement.addEventListener('submit', handleCardFormSubmit);
 
 // Eventos para cerrar la ventana emergente de imagen
 closeWindowEmergenceImage.addEventListener('click', () => {
-    const imageModal = document.querySelector('#image-popup');
-    closeModal(imageModal);
+    closeModal(imagePopup);
 });
 
 //######################################## Programa principal ####################################################
