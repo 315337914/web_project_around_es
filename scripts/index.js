@@ -9,8 +9,8 @@ const closeWindowEmergenceProfile = editProfilePopup.querySelector('.popup__clos
 const formElement = document.querySelector('#edit-profile-form');
 const nameInput = document.querySelector('.popup__input_type_name');
 const jobInput = document.querySelector('.popup__input_type_description');
-  const profileNameElement = document.querySelector('.profile__title');
-  const profileJobElement = document.querySelector('.profile__description');
+const profileNameElement = document.querySelector('.profile__title');
+const profileJobElement = document.querySelector('.profile__description');
 
 //######################################### Variables globales de tarjetas ################################################
 
